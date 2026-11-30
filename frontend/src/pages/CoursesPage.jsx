@@ -31,12 +31,12 @@ export default function CoursesPage() {
   let content
   if (error) content = <Alert>{error}</Alert>
   else if (total === null) content = <Spinner label="Asking the API…" />
-  else content = <p>The API has {total} courses. The full list arrives in Phase 2.</p>
+  else content = <p className="type-body">The API has {total} courses. The full list arrives in Phase 2.</p>
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Courses</h1>
-      <p className="mt-1 text-sm text-slate-600">
+      <h1 className="type-title">Courses</h1>
+      <p className="type-body mt-2">
         Logged in as user #{user.id} ({user.role}), read from your token.
       </p>
       <div className="mt-6">{content}</div>

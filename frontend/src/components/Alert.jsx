@@ -8,8 +8,9 @@ const KINDS = {
 export default function Alert({ kind = 'error', children }) {
   if (!children) return null
   const { role, className } = KINDS[kind]
+  // wrap-break-word: a long email or URL wraps instead of overflowing on phones.
   return (
-    <div role={role} className={`rounded-md border px-3 py-2 text-sm ${className}`}>
+    <div role={role} className={`type-body rounded-md border px-4 py-2 wrap-break-word ${className}`}>
       {children}
     </div>
   )

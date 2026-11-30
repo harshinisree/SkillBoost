@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '../auth/AuthContext.js'
 import Alert from '../components/Alert.jsx'
@@ -12,6 +12,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
   const [submitting, setSubmitting] = useState(false)
+  const passwordRef = useRef(null)
+
+  // While logging in, every field is disabled, which takes the keyboard focus
+  // away. After a failure, put the cursor back in the password field so the
+  // user can retry without tabbing through the page again.
+  useEffect(() => {
+    if (error) passwordRef.current?.focus()
+  }, [error])
 
   // Logged in, just now or already: go back to the page that sent us here if this
   // account may open it (after a log out, the next person may have another role),
@@ -28,7 +36,7 @@ export default function LoginPage() {
     setSubmitting(true)
     try {
       await login(email, password)
-      // Success sets the user, so this page re-renders and the line above redirects.
+      // Success sets the user, so this page re-renders and the block above redirects.
     } catch (err) {
       // The API's own message: wrong login (401), awaiting approval (403), too many tries (429).
       setError(err.message)
@@ -38,42 +46,46 @@ export default function LoginPage() {
 
   return (
     <div className="mx-auto max-w-sm">
-      <h1 className="text-2xl font-semibold">Log in</h1>
+      <h1 className="type-title">Log in</h1>
 
       <form
         onSubmit={handleSubmit}
-        className="mt-6 space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
+        className="mt-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
       >
-        {notice && !error && <Alert kind="info">{notice}</Alert>}
-        <Alert>{error}</Alert>
+        {/* Disabling the fieldset disables every field and button inside it. */}
+        <fieldset disabled={submitting} className="min-w-0 space-y-4">
+          {notice && !error && <Alert kind="info">{notice}</Alert>}
+          <Alert>{error}</Alert>
 
-        <TextField
-          id="email"
-          label="Email"
-          type="email"
-          autoComplete="email"
-          required
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-        <TextField
-          id="password"
-          label="Password"
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
+          <TextField
+            id="email"
+            label="Email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+          <TextField
+            ref={passwordRef}
+            id="password"
+            label="Password"
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
 
-        <Button type="submit" disabled={submitting} className="w-full">
-          {submitting ? 'Logging in…' : 'Log in'}
-        </Button>
+          <Button type="submit" loading={submitting} className="w-full">
+            {submitting ? 'Logging in…' : 'Log in'}
+          </Button>
+        </fieldset>
       </form>
 
-      <p className="mt-4 text-center text-sm text-slate-600">
+      <p className="type-body mt-4 text-center">
         No account yet?{' '}
-        <Link to="/register" className="font-medium text-indigo-600 hover:underline">
+        <Link to="/register" className="link">
           Register
         </Link>
       </p>

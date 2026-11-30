@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+/*
+ * Spacing scale, in Tailwind units (1 = 4px): 1, 2, 4, 6, 8, 12.
+ *   1   inside one unit: label to input, input to hint
+ *   2   title to subtitle, icon to text, between inline controls
+ *   4   between fields and list rows, control padding, page gutter
+ *   6   page header to content, card padding, page padding on phones
+ *   8   page padding on desktop, between sections
+ *   12  empty states
+ * Every link, button, and input is at least 44px tall (min-h-11), to be easy to tap.
+ */
+
+/*
+ * Type scale: every text size in the app comes from these four styles.
+ * A color class can follow one to change its color. Tailwind outputs color
+ * classes after these, so the color class wins.
+ */
+@utility type-title {
+  @apply text-2xl/8 font-semibold tracking-tight text-slate-900;
+}
+
+@utility type-section {
+  @apply text-lg/7 font-semibold text-slate-900;
+}
+
+@utility type-body {
+  @apply text-sm/6 text-slate-700;
+}
+
+@utility type-caption {
+  @apply text-xs/5 text-slate-600;
+}
+
+/* A link inside a sentence, with a 44px tap target. */
+@utility link {
+  @apply inline-flex min-h-11 min-w-11 items-center justify-center font-medium text-indigo-600 hover:underline;
+}
+
+/*
+ * One keyboard-focus style for every link, button, and input: a 2px indigo-600
+ * outline with a 2px gap. It passes the 3:1 contrast rule on white (6.4:1) and
+ * on the page background (6.2:1).
+ */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-indigo-600);
+    outline-offset: 2px;
+  }
+}

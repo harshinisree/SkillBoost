@@ -1,4 +1,6 @@
-import { Link, Navigate, Outlet, useLocation } from 'react-router'
+import { Navigate, Outlet, useLocation } from 'react-router'
+import Button from '../components/Button.jsx'
+import EmptyState from '../components/EmptyState.jsx'
 import { useAuth } from './AuthContext.js'
 
 /**
@@ -29,12 +31,8 @@ export default function RequireRole({ roles }) {
 
 function NoAccess() {
   return (
-    <div className="mx-auto max-w-md py-12 text-center">
-      <h1 className="text-xl font-semibold">You can't open this page</h1>
-      <p className="mt-2 text-sm text-slate-600">It is for a different kind of account.</p>
-      <Link to="/" className="mt-4 inline-block text-sm font-medium text-indigo-600 hover:underline">
-        Go to your home page
-      </Link>
-    </div>
+    <EmptyState page title="You can't open this page" action={<Button to="/">Go to your home page</Button>}>
+      It is for a different kind of account.
+    </EmptyState>
   )
 }

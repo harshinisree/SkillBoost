@@ -2,8 +2,8 @@
 export default function MyEnrollmentsPage() {
   return (
     <div>
-      <h1 className="text-2xl font-semibold">My enrollments</h1>
-      <p className="mt-2 text-sm text-slate-600">Your courses arrive in Phase 2.</p>
+      <h1 className="type-title">My enrollments</h1>
+      <p className="type-body mt-2">Your courses arrive in Phase 2.</p>
     </div>
   )
 }
