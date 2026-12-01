@@ -7,7 +7,7 @@ A Flask and MySQL backend for an online learning platform: staff publish courses
 **Highlights**
 
 - **Race-safe enrollment, proved by a test.** Ten students enrolling at the same instant for three seats: exactly three succeed, in 10 of 10 runs. The test also caught a real bug in the original design ([details](#capacity-safe-enrollment)).
-- **225 tests against a real MySQL**, run in CI on every pull request, with 98% coverage and a gate that fails below 80%.
+- **227 tests against a real MySQL**, run in CI on every pull request, with 98% coverage and a gate that fails below 80%.
 - **Typed and checked.** Every function in `app/` has type hints, enforced by ruff and verified by mypy in CI.
 - **Production basics.** One JSON error format, JSON request logs with request IDs, login rate limiting, an audit log, database migrations, and Docker Compose.
 - **Built the way a team builds.** Five sprints, one issue and one pull request per task (26 merged), a project board, and a written retro after every sprint.
@@ -193,7 +193,7 @@ The middle row was the original design. Locking the course row alone looked corr
 | Level | Tests | What it covers |
 |---|---|---|
 | Unit | 33 | Token handling, schemas, error and log formatting, password cost; no database |
-| Integration | 190 | Every endpoint against MySQL, one or more tests per acceptance criterion, plus the race tests, migration checks, and index checks |
+| Integration | 192 | Every endpoint against MySQL, one or more tests per acceptance criterion, plus the race tests, migration checks, and index checks |
 | End-to-end | 2 | Full journeys: register, approve, log in, create a course, search, enroll, list, drop |
 
 Test names start with the story or task ID (for example `test_us6b_...`), so a failing test points straight to its requirement. Critical rules were also checked the other way: the protection was removed on purpose to confirm the test then fails.
