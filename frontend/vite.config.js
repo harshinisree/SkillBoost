@@ -23,5 +23,11 @@ export default defineConfig(({ mode }) => {
         },
       },
     },
+    // Vitest (npm test). Tests run in Node, with jsdom standing in for the
+    // browser's DOM. fetch is replaced in every test, so no API is needed.
+    test: {
+      environment: 'jsdom',
+      setupFiles: './src/test/setup.js',
+    },
   }
 })

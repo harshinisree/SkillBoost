@@ -23,4 +23,10 @@ export default defineConfig([
     files: ['*.config.js'],
     languageOptions: { globals: globals.node },
   },
+  {
+    // Tests and their helpers are never hot-reloaded, so Fast Refresh's
+    // "only export components" rule has nothing to protect there.
+    files: ['src/test/**', '**/*.test.{js,jsx}'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

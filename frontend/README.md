@@ -52,6 +52,25 @@ For a production build, set `VITE_API_URL` to the API's full URL before `npm run
 | `npm run build` | Production build into `dist/` |
 | `npm run preview` | Serves the production build on http://localhost:4173, with the same `/api` proxy |
 | `npm run lint` | ESLint; fails on any warning |
+| `npm test` | Runs every test once (Vitest) |
+| `npm run test:watch` | Re-runs the affected tests on every save |
+
+## Tests
+
+The tests use Vitest and React Testing Library. They run in Node, with jsdom standing in for the browser, and need neither the API nor a browser: each test replaces `fetch` with scripted API answers (`mockApi` in `src/test/api.js`). Test files sit next to the code they test (`LoginPage.test.jsx` beside `LoginPage.jsx`).
+
+| File | What it proves |
+|---|---|
+| `api/client.test.js` | Every kind of failed response becomes an `ApiError` with a message to show; a `401` logs you out only for the current token |
+| `pages/LoginPage.test.jsx` | Logging in saves the token and leaves the page; while waiting the form is locked; errors show the API's message and return the cursor to Password |
+| `pages/CoursesPage.test.jsx` | A full course (`409 COURSE_FULL`) shows the message in its own row; staff get Edit and Delete only on their own courses |
+| `auth/RequireRole.test.jsx` | Protected pages send logged-out visitors to the login page and back afterwards, but never to a page the new account can't open |
+
+Each rule was also checked the other way: breaking it on purpose makes its test fail.
+
+The CI workflow's `frontend` job runs `npm ci`, lint, the tests, and the build on Node 24, for every push to `main` and every pull request.
+
+On Windows, if every test file fails with "Vitest failed to find the current suite", the terminal's folder starts with a lowercase drive letter (`c:\...`). This is a Vitest bug ([#11872](https://github.com/vitest-dev/vitest/issues/11872)). `cd` into the folder again with a capital drive letter (`cd C:\...`), then run the tests again.
 
 ## Sessions
 
@@ -68,5 +87,6 @@ src/
 ├── components/   the page layout, shared pieces (buttons, fields, alerts, dialog, pagination) and the course form
 ├── hooks/        useFocusAfterRender: moves keyboard focus once React has re-rendered
 ├── pages/        one component per route
+├── test/         test setup and helpers: a fake API, fake tokens, rendering the whole app
 └── format.js     dates and plurals for display
 ```
