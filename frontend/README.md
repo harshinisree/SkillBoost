@@ -2,7 +2,7 @@
 
 A React single-page app for the SkillBoost API: students browse courses and enroll, staff manage their own courses, and admins approve new accounts.
 
-Built with Vite, React 19, React Router 8, and Tailwind CSS 4, in plain JavaScript.
+Built with Vite, React 19, React Router 8, and Tailwind CSS 4, in plain JavaScript. Headings use Bricolage Grotesque, self-hosted through Fontsource; the colors, type scale, and spacing scale are defined in `src/index.css`.
 
 ## Run it locally
 
@@ -65,6 +65,8 @@ All tabs share the saved token, so a browser holds one account at a time. To use
 src/
 ├── api/          client.js: the fetch wrapper; endpoints.js: one function per API route
 ├── auth/         who is logged in (context and provider), JWT decoding, role-based route guard
-├── components/   the page layout and small shared pieces (buttons, fields, alerts)
-└── pages/        one component per route
+├── components/   the page layout, shared pieces (buttons, fields, alerts, dialog, pagination) and the course form
+├── hooks/        useFocusAfterRender: moves keyboard focus once React has re-rendered
+├── pages/        one component per route
+└── format.js     dates and plurals for display
 ```

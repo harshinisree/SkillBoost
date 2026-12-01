@@ -1,9 +1,10 @@
 import { Link } from 'react-router'
 
 const VARIANTS = {
-  primary: 'bg-indigo-600 text-white shadow-sm hover:not-disabled:bg-indigo-700',
+  primary: 'bg-brand-800 text-white shadow-sm hover:not-disabled:bg-brand-900',
   secondary: 'border border-slate-300 bg-white text-slate-700 shadow-sm hover:not-disabled:bg-slate-50',
   danger: 'bg-red-600 text-white shadow-sm hover:not-disabled:bg-red-700',
+  'danger-outline': 'border border-red-300 bg-white text-red-700 shadow-sm hover:not-disabled:bg-red-50',
   ghost: 'text-slate-600 hover:not-disabled:bg-slate-100 hover:not-disabled:text-slate-900',
 }
 
@@ -15,8 +16,9 @@ const BASE =
   'type-body inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 font-medium transition-[color,background-color] disabled:cursor-not-allowed disabled:not-aria-busy:opacity-60 aria-busy:cursor-wait'
 
 /**
- * A styled button in one of four looks: primary (the page's main action),
- * secondary, danger, and ghost (quiet, like Log out).
+ * A styled button in one of five looks: primary (the page's main action),
+ * secondary, danger (confirms something that can't be undone), danger-outline
+ * (starts one, like Delete in a list), and ghost (quiet, like Log out).
  *
  * - type defaults to "button", so it never submits a form by accident.
  * - loading disables it, tells screen readers it is busy, and shows a spinner.

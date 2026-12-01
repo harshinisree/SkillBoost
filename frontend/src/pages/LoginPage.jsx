@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link, Navigate, useLocation } from 'react-router'
 import { useAuth } from '../auth/AuthContext.js'
 import Alert from '../components/Alert.jsx'
 import Button from '../components/Button.jsx'
 import TextField from '../components/TextField.jsx'
+import { useFocusAfterRender } from '../hooks/useFocusAfterRender.js'
 
 export default function LoginPage() {
   const { user, notice, login } = useAuth()
@@ -12,14 +13,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState(null)
   const [submitting, setSubmitting] = useState(false)
-  const passwordRef = useRef(null)
-
-  // While logging in, every field is disabled, which takes the keyboard focus
-  // away. After a failure, put the cursor back in the password field so the
-  // user can retry without tabbing through the page again.
-  useEffect(() => {
-    if (error) passwordRef.current?.focus()
-  }, [error])
+  const focusAfterRender = useFocusAfterRender()
 
   // Logged in, just now or already: go back to the page that sent us here if this
   // account may open it (after a log out, the next person may have another role),
@@ -41,6 +35,9 @@ export default function LoginPage() {
       // The API's own message: wrong login (401), awaiting approval (403), too many tries (429).
       setError(err.message)
       setSubmitting(false)
+      // Logging in disabled every field, which took keyboard focus away. Put the
+      // cursor back in the password field so the user can retry straight away.
+      focusAfterRender('password')
     }
   }
 
@@ -67,7 +64,6 @@ export default function LoginPage() {
             onChange={(event) => setEmail(event.target.value)}
           />
           <TextField
-            ref={passwordRef}
             id="password"
             label="Password"
             type="password"
