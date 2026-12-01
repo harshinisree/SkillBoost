@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/*
+ * Visual identity.
+ *   Brand: deep ocean blue (Tailwind's sky scale). Text, links, focus rings and
+ *   buttons use brand-800 or darker (7.5:1 on white); brand-50 is a light tint
+ *   for selected choices.
+ *   Accent: coral (Tailwind's orange scale), only for marks and highlights: the
+ *   logo (favicon.svg uses accent-500 as #ff6900 and brand-800 as #00598a), text
+ *   selection, and badges. Never for text on white (accent-500 is 2.9:1 there)
+ *   and never as the only signal.
+ *   Headings use Bricolage Grotesque, self-hosted (imported in main.jsx). Body
+ *   text stays the system font.
+ */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: oklch(97.7% 0.013 236.62);
+  --color-brand-800: oklch(44.3% 0.11 240.79);
+  --color-brand-900: oklch(39.1% 0.09 240.876);
+
+  --color-accent-100: oklch(95.4% 0.038 75.164);
+  --color-accent-500: oklch(70.5% 0.213 47.604);
+  --color-accent-900: oklch(40.8% 0.123 38.172);
+}
+
+/*
+ * Spacing scale, in Tailwind units (1 = 4px): 1, 2, 4, 6, 8, 12.
+ *   1   inside one unit: label to input, input to hint
+ *   2   title to subtitle, icon to text, between inline controls
+ *   4   between fields and list rows, control padding, page gutter
+ *   6   page header to content, card padding, page padding on phones
+ *   8   page padding on desktop, between sections
+ *   12  empty states
+ * Every link, button, and input is at least 44px tall (min-h-11), to be easy to tap.
+ */
+
+/*
+ * Type scale: every text size in the app comes from these four styles.
+ * A color class can follow one to change its color. Tailwind outputs color
+ * classes after these, so the color class wins.
+ */
+@utility type-title {
+  @apply font-display text-2xl/8 font-semibold tracking-tight text-slate-900;
+}
+
+@utility type-section {
+  @apply font-display text-lg/7 font-semibold text-slate-900;
+}
+
+@utility type-body {
+  @apply text-sm/6 text-slate-700;
+}
+
+@utility type-caption {
+  @apply text-xs/5 text-slate-600;
+}
+
+/* A link inside a sentence, with a 44px tap target. */
+@utility link {
+  @apply inline-flex min-h-11 min-w-11 items-center justify-center font-medium text-brand-800 hover:underline;
+}
+
+/*
+ * The page background: a cool tint with a faint 24px grid that fades out below
+ * the title area. The lines are brand-900 at 7%, so even where two lines cross,
+ * all text on the page keeps AA contrast. Cards and the header stay plain white.
+ */
+@utility page-background {
+  background-color: var(--color-slate-50);
+  background-image:
+    linear-gradient(to bottom, transparent, var(--color-slate-50) 24rem),
+    linear-gradient(to right, color-mix(in oklab, var(--color-brand-900) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-brand-900) 7%, transparent) 1px, transparent 1px);
+  background-size: auto, 1.5rem 1.5rem, 1.5rem 1.5rem;
+}
+
+/*
+ * Page-load reveal for list rows, staggered:
+ *   <li className="reveal" style={{ '--reveal-index': index }}>
+ * Each row starts 40ms after the one before (capped at 10 rows, so a long list
+ * doesn't keep people waiting). Switched off when the OS asks for reduced
+ * motion. The course list uses it.
+ */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@utility reveal {
+  animation: reveal 400ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(min(var(--reveal-index, 0), 10) * 40ms);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@layer base {
+  /*
+   * One keyboard-focus style for every link, button, and input: a 2px brand-800
+   * outline with a 2px gap. It passes the 3:1 contrast rule on white and on the
+   * page background, including over the grid.
+   */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-800);
+    outline-offset: 2px;
+  }
+
+  /* Selected text: dark text on a light coral highlight, whatever its usual color. */
+  ::selection {
+    background-color: var(--color-accent-100);
+    color: var(--color-slate-900);
+  }
+}

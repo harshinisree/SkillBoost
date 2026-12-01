@@ -21,7 +21,7 @@ docker compose up --build
 docker compose exec app flask --app app seed
 ```
 
-Open http://localhost:8000/docs. This starts the API and its own MySQL; the database tables are built automatically.
+Open http://localhost:8000/docs. This starts the API and its own MySQL; the database tables are built automatically. For a web app on top of this API, see [Frontend](#frontend).
 
 ## Run it without Docker
 
@@ -212,6 +212,45 @@ The project ran as five Agile sprints, each ending with a retro:
 
 From the app skeleton onward, every task was a GitHub issue with acceptance criteria, built on its own branch, and merged through a pull request with real test output and green CI. The planning documents are in [`docs/`](docs/): the [overview](docs/overview.md), [design](docs/design.md), [working agreement](docs/process.md), and [sprint retros](docs/retro.md).
 
+## Frontend
+
+[`frontend/`](frontend/) holds a React single-page app for this API, added after the five sprints:
+
+- **Anyone** can register, then log in once an admin approves the account.
+- **Students** search and sort the course list, enroll, drop, and see their enrollments.
+- **Staff** create courses and edit or delete their own.
+- **Admins** approve new accounts.
+
+It calls only the endpoints in the [API table](#api); the API needed no changes. It is built with React 19, Vite, React Router, and Tailwind CSS 4, in plain JavaScript.
+
+The React frontend was built with AI assistance (Claude Code) against the tested API contract. The backend is my own work.
+
+To run it, start the API with the [Quick start](#quick-start-with-docker), then, with Node 24:
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and log in with one of the demo accounts above. The [frontend README](frontend/README.md) covers an API started without Docker (port 5000), the scripts, and the tests. The tests use Vitest and React Testing Library; CI runs them, ESLint, and a production build in its own `frontend` job.
+
+### Screenshots
+
+All three show the demo data from the Quick start.
+
+A student's course list. "System Design Basics" is full, so trying to enroll shows the API's `COURSE_FULL` message in its row.
+
+![A student's course list: Enrolled badges, Enroll buttons, and "This course has no seats left." under System Design Basics](docs/images/frontend-student.png)
+
+A staff member's course list. Edit and Delete appear only on the courses they created.
+
+![A staff member's course list with a New course button, and Edit and Delete only on their own courses](docs/images/frontend-staff.png)
+
+The admin's approvals page, with the demo account that is waiting for approval.
+
+![The admin's Pending users page: one account waiting, with an Approve button](docs/images/frontend-admin.png)
+
 ## Future work
 
 - Waitlist with automatic promotion when a seat frees up
@@ -219,6 +258,9 @@ From the app skeleton onward, every task was a GitHub issue with acceptance crit
 - Refresh tokens, so sessions can be revoked
 - Redis for shared rate-limit counts and a cached course list
 - Notifications for approvals and enrollments
+- Real-time messaging between users
+- File uploads
+- Completion certificates
 
 ## Development
 

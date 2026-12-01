@@ -94,3 +94,37 @@ jobs:
       - name: Stop and remove everything
         if: always()
         run: docker compose down --volumes
+
+  frontend:
+    # The React app in frontend/: install exactly what the lockfile pins, then lint, test and build.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false  # nothing here pushes, so the token isn't left in .git/config
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint with ESLint
+        run: npm run lint
+
+      - name: Run tests with Vitest
+        run: npm test
+
+      - name: Build
+        run: npm run build
