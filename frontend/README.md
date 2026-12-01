@@ -4,6 +4,8 @@ A React single-page app for the SkillBoost API: students browse courses and enro
 
 Built with Vite, React 19, React Router 8, and Tailwind CSS 4, in plain JavaScript. Headings use Bricolage Grotesque, self-hosted through Fontsource; the colors, type scale, and spacing scale are defined in `src/index.css`.
 
+The React frontend was built with AI assistance (Claude Code) against the tested API contract. The backend is my own work.
+
 ## Run it locally
 
 You need **Node 24** (pinned in `.nvmrc`) and the API running.

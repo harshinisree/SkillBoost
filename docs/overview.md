@@ -1,5 +1,5 @@
 # SkillBoost — Project Overview
-Draft · 5 Nov 2026
+Draft · 5 Nov 2026 · Updated 1 Dec 2026: frontend moved into scope
 
 ## Why this project exists
 SkillBoost is a backend API for an online learning platform: staff publish courses, students enroll, and an admin controls who gets access.
@@ -63,6 +63,17 @@ The MVP is seven user stories plus two rules that apply everywhere: role-based a
 - Coverage badge with an 80% gate, ruff pre-commit, and type hints
 - Optional: live deploy with demo logins (check current free hosting options before choosing one)
 
+## Frontend (added after the MVP)
+The frontend was left out of the MVP at first. Once the API was finished, a React single-page app was added in `frontend/`, and the API needed no changes for it. It covers every MVP story through the existing endpoints:
+
+- Visitors register (US1); approved users log in (US3)
+- Any logged-in user browses, searches, and sorts courses (US5)
+- Students enroll and drop (US6) and see their enrollments (US7)
+- Staff create courses and edit or delete their own (US4)
+- Admins see pending accounts and approve them (US2)
+
+It has its own tests (Vitest and React Testing Library) and a CI job that lints, tests, and builds it. How to run it is in the [README](../README.md#frontend). The React frontend was built with AI assistance (Claude Code) against the tested API contract. The backend is my own work.
+
 ## Out of scope
 These are deliberately left out of the MVP to keep it simple and finishable. Each is listed under Future work in the README.
 
@@ -70,7 +81,7 @@ These are deliberately left out of the MVP to keep it simple and finishable. Eac
 - Real-time messaging
 - Redis caching
 - Refresh tokens and forced logout (a token stays valid until it expires)
-- Frontend, file uploads, certificates, notifications
+- File uploads, certificates, notifications
 
 ## Future scope
 The MVP is designed so each of these can be added later without reworking the core. Grouping is a proposal, not a commitment.
@@ -93,7 +104,6 @@ The MVP is designed so each of these can be added later without reworking the co
 - Real-time messaging between users
 - Class and advisor structure with advisor-only progress views
 - Completion certificates
-- Frontend client
 
 ## Decisions so far
 Every decision below is built and covered by tests.
